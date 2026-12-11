@@ -51,7 +51,7 @@ export function Layout({
           <a href="#/" className="flex items-center gap-2 text-ink">
             <img src={`${import.meta.env.BASE_URL}icons/icon.svg`} alt="" className="h-8 w-8" width="32" height="32" />
             <span className="leading-tight">
-              <span className="block font-ja text-[15px] font-bold">北海道の冬旅</span>
+              <span className="block font-ja text-[15px] font-bold">Ting &amp; Pai 北海道冬旅</span>
               <span className="hidden font-round text-[10px] font-bold tracking-[0.2em] text-soft sm:block">HOKKAIDO 2026</span>
             </span>
           </a>
@@ -127,7 +127,7 @@ export function Layout({
       </main>
 
       <footer className="mx-auto hidden max-w-6xl px-6 pb-10 text-center text-xs text-soft lg:block">
-        北海道の冬旅・OUR WINTER JOURNEY — HOKKAIDO 2026｜個人旅行手帳，資訊以各官方網站為準
+        Ting & Pai 北海道冬旅・OUR WINTER JOURNEY — HOKKAIDO 2026｜個人旅行手帳，資訊以各官方網站為準
       </footer>
 
       {/* 手機底部導覽列 */}

@@ -16,8 +16,9 @@ export function Home({ now }: { now: number }) {
         <Washi className="left-6 top-3" />
         <Washi className="right-6 top-4 rotate-[5deg]" color="mist" />
         <p className="font-round text-[11px] font-bold tracking-[0.35em] text-soft md:text-xs">OUR WINTER JOURNEY</p>
-        <h1 lang="ja" className="mt-2 font-ja text-4xl font-bold tracking-wider text-ink md:text-6xl">
-          北海道の冬旅
+        <h1 className="mt-2 text-ink">
+          <span className="block font-round text-2xl font-extrabold tracking-[0.12em] text-rose md:text-4xl">Ting &amp; Pai</span>
+          <span className="mt-1 block font-ja text-4xl font-bold tracking-wider md:text-6xl">北海道冬旅</span>
         </h1>
         <p className="mt-2 font-round text-sm font-bold tracking-[0.2em] text-soft md:text-base">2026.12.25 — 2026.12.28</p>
         <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-sm font-bold text-ink">

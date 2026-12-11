@@ -77,7 +77,7 @@ export function Guide() {
         <ol className="list-decimal space-y-1 pl-5 text-[13px] leading-relaxed text-ink">
           <li>用 Safari 開啟本網站。</li>
           <li>點下方工具列的「分享」按鈕。</li>
-          <li>選擇「加入主畫面」，名稱保留「北海道の冬旅」後按「新增」。</li>
+          <li>選擇「加入主畫面」，名稱保留「Ting & Pai 北海道冬旅」後按「新增」。</li>
           <li>從主畫面圖示開啟，就會以全螢幕 App 模式顯示；在有網路時打開一次，之後即可離線看行程。</li>
         </ol>
       </Card>

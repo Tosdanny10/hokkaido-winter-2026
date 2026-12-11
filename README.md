@@ -1,4 +1,4 @@
-# 北海道の冬旅｜OUR WINTER JOURNEY — HOKKAIDO 2026
+# Ting & Pai 北海道冬旅｜OUR WINTER JOURNEY — HOKKAIDO 2026
 
 兩人四天三夜的北海道冬季旅行手帳網站（定山溪、小樽、札幌，2026/12/25–12/28）。
 React + TypeScript + Vite + Tailwind CSS，靜態部署於 GitHub Pages，支援 PWA 離線瀏覽。

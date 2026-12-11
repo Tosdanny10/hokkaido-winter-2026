@@ -21,7 +21,7 @@ function prefersReducedMotion() {
 }
 
 const TITLES: Record<string, string> = {
-  home: '北海道の冬旅',
+  home: 'Ting & Pai 北海道冬旅',
   itinerary: '每日行程',
   transport: '交通與票券',
   hotels: '住宿',
@@ -39,7 +39,7 @@ export default function App() {
   const snowOn = snowPref ?? !prefersReducedMotion()
 
   useEffect(() => {
-    document.title = route.name === 'home' ? '北海道の冬旅｜OUR WINTER JOURNEY' : `${TITLES[route.name]}｜北海道の冬旅`
+    document.title = route.name === 'home' ? 'Ting & Pai 北海道冬旅｜OUR WINTER JOURNEY' : `${TITLES[route.name]}｜Ting & Pai 北海道冬旅`
   }, [route.name])
 
   let page
