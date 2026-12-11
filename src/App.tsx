@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
+import { ErrorBoundary } from './components/ErrorBoundary'
 import { Layout } from './components/Layout'
 import { SnowCanvas } from './components/SnowCanvas'
 import { useHashRoute } from './hooks/useHashRoute'
@@ -77,7 +78,9 @@ export default function App() {
       {/* 飄雪只在根層掛載一次，切換頁面不會重建 */}
       <SnowCanvas enabled={snowOn} />
       <Layout route={route.name} snowOn={snowOn} onToggleSnow={() => setSnowPref(!snowOn)}>
-        {page}
+        <ErrorBoundary label={TITLES[route.name]} resetKey={`${route.name}/${route.param ?? ''}`}>
+          {page}
+        </ErrorBoundary>
       </Layout>
     </>
   )

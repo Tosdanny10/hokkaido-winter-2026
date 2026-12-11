@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { CloudSnow, Droplets, ExternalLink, RefreshCw, Thermometer } from 'lucide-react'
 import { L } from '../data/links'
+import { ErrorBoundary } from './ErrorBoundary'
 import { Card } from './ui'
 
 /**
@@ -15,18 +16,25 @@ const SPOTS = [
 
 const TRIP_DATES = ['2026-12-25', '2026-12-26', '2026-12-27', '2026-12-28']
 
+type Num = number | null | undefined
 interface Daily {
-  time: string[]
-  temperature_2m_max: number[]
-  temperature_2m_min: number[]
-  snowfall_sum: number[]
-  precipitation_probability_max: (number | null)[]
-  weather_code: number[]
+  time?: string[]
+  temperature_2m_max?: Num[]
+  temperature_2m_min?: Num[]
+  snowfall_sum?: Num[]
+  precipitation_probability_max?: Num[]
+  weather_code?: Num[]
 }
 interface Resp {
-  current?: { time: string; temperature_2m: number; weather_code: number }
-  daily: Daily
+  current?: { time?: string; temperature_2m?: Num; weather_code?: Num }
+  daily?: Daily
 }
+
+const isNum = (v: Num): v is number => typeof v === 'number' && Number.isFinite(v)
+const fmtTemp = (v: Num) => (isNum(v) ? `${Math.round(v)}°` : '—')
+const fmtSnow = (v: Num) => (isNum(v) ? `${v.toFixed(1)}cm` : '—')
+const fmtPct = (v: Num) => (isNum(v) ? `${Math.round(v)}%` : '—')
+const wmo = (v: Num) => (isNum(v) ? (WMO[v] ?? '—') : '—')
 
 const WMO: Record<number, string> = {
   0: '晴', 1: '晴時多雲', 2: '多雲', 3: '陰', 45: '霧', 48: '霧凇',
@@ -42,6 +50,14 @@ type State =
   | { status: 'ok'; data: Resp[]; fetchedAt: number }
 
 export function Weather() {
+  return (
+    <ErrorBoundary label="天氣資訊">
+      <WeatherInner />
+    </ErrorBoundary>
+  )
+}
+
+function WeatherInner() {
   const [state, setState] = useState<State>({ status: 'loading' })
 
   const load = useCallback(async (showLoading = true) => {
@@ -60,7 +76,7 @@ export function Weather() {
       const res = await fetch(url)
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       const json = (await res.json()) as Resp | Resp[]
-      const data = Array.isArray(json) ? json : [json]
+      const data = (Array.isArray(json) ? json : [json]).filter((x): x is Resp => typeof x === 'object' && x !== null)
       setState({ status: 'ok', data, fetchedAt: Date.now() })
     } catch {
       setState({ status: 'error', message: '目前無法取得天氣資料（可能是離線或網路不穩）。' })
@@ -122,7 +138,9 @@ export function Weather() {
 function SpotCard({ name, ja, resp }: { name: string; ja: string; resp?: Resp }) {
   const daily = resp?.daily
   const rows = TRIP_DATES.map((date) => {
-    const idx = daily ? daily.time.indexOf(date) : -1
+    let idx = Array.isArray(daily?.time) ? daily.time.indexOf(date) : -1
+    // 該日沒有任何有效數值時，視為尚無有效預報
+    if (idx >= 0 && !isNum(daily?.temperature_2m_max?.[idx]) && !isNum(daily?.weather_code?.[idx])) idx = -1
     return { date, idx }
   })
   const anyValid = rows.some((r) => r.idx >= 0)
@@ -134,10 +152,10 @@ function SpotCard({ name, ja, resp }: { name: string; ja: string; resp?: Resp })
         <span lang="ja" className="font-ja text-xs text-soft">
           {ja}
         </span>
-        {resp?.current && (
+        {isNum(resp?.current?.temperature_2m) && (
           <span className="ml-auto flex items-center gap-1 text-sm font-bold text-ink">
             <Thermometer className="h-4 w-4 text-soft" aria-hidden="true" />
-            現在 {Math.round(resp.current.temperature_2m)}°C・{WMO[resp.current.weather_code] ?? '—'}
+            現在 {fmtTemp(resp?.current?.temperature_2m)}C・{wmo(resp?.current?.weather_code)}
           </span>
         )}
       </div>
@@ -151,18 +169,18 @@ function SpotCard({ name, ja, resp }: { name: string; ja: string; resp?: Resp })
                 <span className="text-soft">尚無有效預報</span>
               ) : (
                 <>
-                  <span className="w-14 text-ink">{WMO[daily.weather_code[idx]] ?? '—'}</span>
+                  <span className="w-14 text-ink">{wmo(daily.weather_code?.[idx])}</span>
                   <span className="tabular-nums text-ink">
-                    {Math.round(daily.temperature_2m_min[idx])}° / {Math.round(daily.temperature_2m_max[idx])}°
+                    {fmtTemp(daily.temperature_2m_min?.[idx])} / {fmtTemp(daily.temperature_2m_max?.[idx])}
                   </span>
                   <span className="ml-auto flex items-center gap-2 text-soft">
                     <span className="flex items-center gap-0.5" title="降雪量">
                       <CloudSnow className="h-3.5 w-3.5" aria-hidden="true" />
-                      {daily.snowfall_sum[idx].toFixed(1)}cm
+                      {fmtSnow(daily.snowfall_sum?.[idx])}
                     </span>
                     <span className="flex items-center gap-0.5" title="降水機率">
                       <Droplets className="h-3.5 w-3.5" aria-hidden="true" />
-                      {daily.precipitation_probability_max[idx] ?? '—'}%
+                      {fmtPct(daily.precipitation_probability_max?.[idx])}
                     </span>
                   </span>
                 </>
