@@ -15,7 +15,7 @@ let activeInstance = 0
 
 /**
  * 飄雪動畫（Canvas）。
- * - 固定在內容後方、pointer-events: none，不會遮擋文字與按鈕
+ * - 覆蓋整個頁面（頂部列與底部導覽列除外），pointer-events: none，不會擋住點擊
  * - 手機自動減少粒子並限制 30fps；分頁隱藏時暫停
  * - 由 App 根層只掛載一次，切換頁面不會重複建立
  */
@@ -52,7 +52,7 @@ export function SnowCanvas({ enabled }: { enabled: boolean }) {
       vy: 0.25 + Math.random() * 0.7,
       drift: 0.3 + Math.random() * 0.8,
       phase: Math.random() * Math.PI * 2,
-      alpha: 0.35 + Math.random() * 0.5,
+      alpha: 0.3 + Math.random() * 0.45,
     })
 
     const resize = () => {
@@ -85,6 +85,12 @@ export function SnowCanvas({ enabled }: { enabled: boolean }) {
         ctx.fillStyle = `rgba(156, 200, 230, ${f.alpha})`
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2)
         ctx.fill()
+        if (f.r > 2.6) {
+          ctx.beginPath()
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha * 0.9})`
+          ctx.arc(f.x - f.r * 0.25, f.y - f.r * 0.25, f.r * 0.4, 0, Math.PI * 2)
+          ctx.fill()
+        }
       }
     }
 
@@ -110,5 +116,5 @@ export function SnowCanvas({ enabled }: { enabled: boolean }) {
   }, [enabled])
 
   if (!enabled) return null
-  return <canvas ref={ref} aria-hidden="true" className="pointer-events-none fixed inset-0 z-0" data-testid="snow" />
+  return <canvas ref={ref} aria-hidden="true" className="pointer-events-none fixed inset-0 z-[25]" data-testid="snow" />
 }

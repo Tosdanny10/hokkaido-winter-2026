@@ -41,7 +41,7 @@ export function Layout({
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <div className="relative z-10 min-h-dvh">
+    <div className="relative min-h-dvh">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2">
         跳到主要內容
       </a>
