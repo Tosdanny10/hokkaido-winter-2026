@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Check, RotateCcw } from 'lucide-react'
+import { BookingBoard } from '../components/BookingBoard'
 import { Card, PageHeader } from '../components/ui'
 import { checklist, checklistCategories, type ChecklistCategory } from '../data/checklist'
 import { useLocalStorage } from '../hooks/useLocalStorage'
@@ -70,7 +71,7 @@ export function Checklist() {
         </button>
       </div>
 
-      <Card as="section" className="p-2">
+      <Card as="section" className="mb-6 p-2">
         <ul className="divide-y divide-dashed divide-mist">
           {shown.map((c) => {
             const done = isDone(c.id, c.defaultDone)
@@ -103,6 +104,8 @@ export function Checklist() {
           {shown.length === 0 && <li className="px-3 py-6 text-center text-sm text-soft">這個分類都完成了！</li>}
         </ul>
       </Card>
+
+      <BookingBoard />
     </div>
   )
 }

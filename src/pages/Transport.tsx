@@ -11,7 +11,7 @@ export function Transport() {
   return (
     <div className="space-y-8">
       <PageHeader en="TRANSPORT & TICKETS" title="交通與票券">
-        日本全程不租車，使用 JR、河童 Liner 與札幌地鐵。票券中心只提供官方入口，請自行登入查看票券，網站不保存任何訂單資料。
+        日本全程不租車：JR、河童 Liner、札幌地鐵，12/27 規劃包車（尚未預訂）。票券中心只提供官方入口，請自行登入查看票券，網站不保存任何訂單資料。
       </PageHeader>
 
       {/* 河童巴士電子票 */}
@@ -45,12 +45,12 @@ export function Transport() {
               <div className="rounded-2xl bg-frost p-3">
                 <p className="text-xs font-bold text-soft">去程 12/25</p>
                 <p className="font-bold text-ink">札幌 → 定山溪</p>
-                <p className="text-xs text-soft">14:30 目標班次・依電子票券</p>
+                <p className="text-xs text-soft">14:30・札幌站 → 定山渓温泉東2</p>
               </div>
               <div className="rounded-2xl bg-frost p-3">
-                <p className="text-xs font-bold text-soft">回程 12/27</p>
+                <p className="text-xs font-bold text-soft">回程 12/27（備案）</p>
                 <p className="font-bold text-ink">定山溪 → 札幌</p>
-                <p className="text-xs text-soft">已購 11:45 班次</p>
+                <p className="text-xs text-soft">已購 11:45 班次・包車確認後取消</p>
               </div>
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -90,7 +90,11 @@ export function Transport() {
                     <p className="mt-1 text-xs font-bold text-soft">{leg.when}</p>
                     <span
                       className={`mt-1.5 inline-block rounded-full border px-2 py-0.5 text-[11px] font-bold ${
-                        leg.status === 'booked' ? 'border-[#F4C6D3] bg-sakura text-[#B0607A]' : 'border-mist bg-frost text-soft'
+                        leg.status === 'booked'
+                          ? 'border-[#CBE6D6] bg-[#E6F4EC] text-[#4F8A6A]'
+                          : leg.status === 'cancel'
+                            ? 'border-[#F5C9CC] bg-[#FDECEC] text-[#B4545C]'
+                            : 'border-[#F3DDB5] bg-[#FFF4E0] text-[#A9783A]'
                       }`}
                     >
                       {leg.statusText}

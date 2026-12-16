@@ -8,7 +8,7 @@ export function Food() {
   return (
     <div>
       <PageHeader en="FOOD GUIDE" title="美食指南">
-        依行程順序排列。Tabelog 連結皆已核對為對應店家頁；營業時間與公休請以店家公告為準。
+        依行程順序排列。已訂位餐廳的內容依確認信整理（不含訂位編號、姓名、聯絡方式與金額）。營業時間與公休請以店家公告為準。
       </PageHeader>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {restaurants.map((r) => (
@@ -31,9 +31,20 @@ export function Food() {
                 {r.when}
               </Pill>
               <Pill className="bg-sakura/70">{r.genre}</Pill>
-              {r.booking ? <BookingBadge status={r.booking} /> : <span className="inline-flex items-center rounded-full border border-mist px-2 py-0.5 text-[11px] font-bold text-soft">{r.bookingText}</span>}
+              <BookingBadge status={r.booking} />
             </div>
             <p className="mt-3 text-[13px] leading-relaxed text-ink">{r.description}</p>
+            {r.reservation && (
+              <dl className="mt-3 grid grid-cols-[4.5em,1fr] gap-x-2 gap-y-1 rounded-2xl border border-[#CBE6D6] bg-[#F3FAF6] p-3 text-[13px]">
+                <dt className="col-span-2 mb-0.5 text-xs font-bold text-[#4F8A6A]">確認信內容</dt>
+                {r.reservation.map((x) => (
+                  <div key={x.label} className="contents">
+                    <dt className="text-soft">{x.label}</dt>
+                    <dd className="text-ink">{x.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
             <ul className="mt-2 space-y-1 text-[13px] text-soft">
               {r.tips.map((t) => (
                 <li key={t}>・{t}</li>
@@ -42,7 +53,7 @@ export function Food() {
             <div className="mt-auto flex flex-wrap gap-2 pt-4">
               {r.bookingUrl && (
                 <LinkButton href={r.bookingUrl} kind="ticket" primary>
-                  訂位
+                  {r.bookingLabel ?? '訂位'}
                 </LinkButton>
               )}
               <LinkButton href={mapsSearchUrl(r.mapQuery)} kind="map">

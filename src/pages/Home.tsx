@@ -1,4 +1,5 @@
 import { ArrowRight, BedDouble, BookOpen, CalendarHeart, MapPin, Ticket, UtensilsCrossed } from 'lucide-react'
+import { BookingBoard } from '../components/BookingBoard'
 import { HeroScene, Illustration } from '../components/Illustration'
 import { Countdown, NowNext } from '../components/TripStatus'
 import { Card, Washi } from '../components/ui'
@@ -83,6 +84,8 @@ export function Home({ now }: { now: number }) {
           ))}
         </div>
       </section>
+
+      <BookingBoard compact />
 
       <Weather />
 

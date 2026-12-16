@@ -21,9 +21,8 @@ type Filter = 'all' | 'day-1' | 'day-2' | 'day-3' | 'day-4'
 
 function placesFor(filter: Filter): Place[] {
   const jp = places.filter((p) => p.area !== '台灣' && p.lat !== undefined)
-  if (filter === 'all') return jp
-  const day = days.find((d) => d.id === filter)
-  const ids = new Set(day?.items.flatMap((it) => [it.placeId, it.move?.fromPlace, it.move?.toPlace]).filter(Boolean))
+  const pick = filter === 'all' ? days : days.filter((d) => d.id === filter)
+  const ids = new Set(pick.flatMap((d) => d.items.flatMap((it) => [it.placeId, it.move?.fromPlace, it.move?.toPlace])).filter(Boolean))
   return jp.filter((p) => ids.has(p.id))
 }
 
@@ -142,7 +141,7 @@ export function MapPage() {
 
       {selectedDay && (
         <div className="mt-4">
-          <LinkButton href={dayOverviewUrl(selectedDay.routePlaces, selectedDay.items.every((it) => !it.move || it.move.mode === 'walking'))} kind="nav" primary>
+          <LinkButton href={dayOverviewUrl(selectedDay.routePlaces, selectedDay.routeMode)} kind="nav" primary>
             DAY {String(selectedDay.no).padStart(2, '0')} 整日路線總覽
           </LinkButton>
         </div>

@@ -284,6 +284,44 @@ const art: Record<IllustrationKey, ReactElement> = {
       <path d="M32 20c-4-8-14-8-12-2 1 3 8 2 12 2zM32 20c4-8 14-8 12-2-1 3-8 2-12 2z" fill="#fff" />
     </g>
   ),
+  curry: (
+    <g {...s}>
+      <path d="M8 34h48c0 10-10 18-24 18S8 44 8 34z" fill="#fff" />
+      <path d="M8 34h48" />
+      <path d="M12 34c2-7 10-10 18-10v10z" fill="#fff" />
+      <path d="M30 24c10 0 20 3 24 10H30z" fill="#E9B872" />
+      <circle cx="40" cy="30" r="2" fill={CREAM} stroke="none" />
+      <circle cx="47" cy="31" r="1.6" fill={RED} stroke="none" />
+      <path d="M24 20c-3-3 3-5 0-9M36 18c-3-3 3-5 0-9" stroke={ROSE} />
+      <path d="M8 56h48" stroke={MIST} strokeWidth="3" />
+    </g>
+  ),
+  crab: (
+    <g {...s}>
+      <ellipse cx="32" cy="38" rx="16" ry="11" fill="#F2A7A0" />
+      <path d="M18 34l-8-8M46 34l8-8" />
+      <path d="M10 26c-4-2-4-8 0-9 2 3 3 5 0 9zM54 26c4-2 4-8 0-9-2 3-3 5 0 9z" fill="#F2A7A0" />
+      <path d="M18 44l-8 4M18 40l-9 0M46 44l8 4M46 40l9 0" />
+      <path d="M27 30v-5M37 30v-5" />
+      <circle cx="27" cy="24" r="2" fill="#fff" />
+      <circle cx="37" cy="24" r="2" fill="#fff" />
+      <path d="M28 42c2 2 6 2 8 0" stroke="#fff" />
+    </g>
+  ),
+  fruit: (
+    <g {...s}>
+      <path d="M22 24c-9 0-12 8-10 16 2 7 8 12 10 12s8-5 10-12c2-8-1-16-10-16z" fill="#F28C96" />
+      <path d="M16 24l6-6 6 6" fill={PINE} />
+      <circle cx="18" cy="34" r="0.8" fill="#FFF3C8" stroke="none" />
+      <circle cx="24" cy="38" r="0.8" fill="#FFF3C8" stroke="none" />
+      <circle cx="20" cy="44" r="0.8" fill="#FFF3C8" stroke="none" />
+      <circle cx="42" cy="30" r="5" fill="#CDE6A6" />
+      <circle cx="48" cy="36" r="5" fill="#CDE6A6" />
+      <circle cx="40" cy="40" r="5" fill="#CDE6A6" />
+      <circle cx="46" cy="46" r="5" fill="#CDE6A6" />
+      <path d="M44 25v-5l4-2" stroke={PINE} />
+    </g>
+  ),
   home: (
     <g {...s}>
       <path d="M10 30L32 12l22 18" />

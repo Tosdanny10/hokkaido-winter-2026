@@ -33,6 +33,7 @@ export function PageHeader({ en, title, children }: { en: string; title: string;
 const KIND: Record<TimeKind, { label: string; cls: string }> = {
   booked: { label: '已購票・確定班次', cls: 'bg-sakura text-[#B0607A] border-[#F4C6D3]' },
   ticket: { label: '已購票・依電子票券', cls: 'bg-sakura text-[#B0607A] border-[#F4C6D3]' },
+  reserved: { label: '已訂位・確定時間', cls: 'bg-[#E6F4EC] text-[#4F8A6A] border-[#CBE6D6]' },
   flight: { label: '航班表定時刻', cls: 'bg-ice text-ink border-mist' },
   planned: { label: '規劃時段', cls: 'bg-frost text-soft border-mist' },
   approx: { label: '約略時間', cls: 'bg-frost text-soft border-mist border-dashed' },
@@ -44,9 +45,11 @@ export function TimeKindBadge({ kind }: { kind: TimeKind }) {
 }
 
 const BOOK: Record<BookingStatus, { label: string; cls: string }> = {
-  confirmed: { label: '已預訂', cls: 'bg-[#E6F4EC] text-[#4F8A6A] border-[#CBE6D6]' },
-  pending: { label: '尚待訂位', cls: 'bg-[#FFF4E0] text-[#A9783A] border-[#F3DDB5]' },
+  confirmed: { label: '已確認', cls: 'bg-[#E6F4EC] text-[#4F8A6A] border-[#CBE6D6]' },
+  pending: { label: '待確認', cls: 'bg-[#FFF4E0] text-[#A9783A] border-[#F3DDB5]' },
   check: { label: '需確認', cls: 'bg-[#FFF4E0] text-[#A9783A] border-[#F3DDB5]' },
+  cancel: { label: '待取消', cls: 'bg-[#FDECEC] text-[#B4545C] border-[#F5C9CC]' },
+  free: { label: '不需預約', cls: 'bg-frost text-soft border-mist' },
 }
 
 export function BookingBadge({ status }: { status: BookingStatus }) {

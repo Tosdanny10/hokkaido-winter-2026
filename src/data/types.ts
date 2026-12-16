@@ -4,14 +4,19 @@ export type TZ = 'Asia/Taipei' | 'Asia/Tokyo'
  * 時間性質：
  * - booked   已購票，確定班次時間
  * - ticket   已購票，發車時間與乘車處依電子票券
+ * - reserved 已訂位（餐廳），確定時間
  * - flight   航班表定時刻（請以航空公司訂位資料為準）
  * - planned  規劃時段（非已訂票班次）
  * - approx   約略時間（依前段交通狀況而定）
  */
-export type TimeKind = 'booked' | 'ticket' | 'flight' | 'planned' | 'approx'
+export type TimeKind = 'booked' | 'ticket' | 'reserved' | 'flight' | 'planned' | 'approx'
 
-/** 預訂狀態：confirmed 已完成預訂；pending 尚待預訂／確認；check 需向店家或飯店確認 */
-export type BookingStatus = 'confirmed' | 'pending' | 'check'
+/**
+ * 預訂狀態：
+ * confirmed 已確認；pending 待確認（尚未完成預訂）；check 需向店家或飯店確認；
+ * cancel 待取消；free 不需預約
+ */
+export type BookingStatus = 'confirmed' | 'pending' | 'check' | 'cancel' | 'free'
 
 export type TravelMode = 'walking' | 'transit' | 'driving'
 
@@ -46,6 +51,9 @@ export type IllustrationKey =
   | 'park'
   | 'gift'
   | 'home'
+  | 'curry'
+  | 'crab'
+  | 'fruit'
 
 export interface Place {
   id: string
@@ -106,6 +114,8 @@ export interface Day {
   illustration: IllustrationKey
   /** 整日路線總覽依序經過的地點 id */
   routePlaces: string[]
+  /** 整日路線總覽的交通方式；未指定時為多站點路線（交通方式由使用者在 Google Maps 切換） */
+  routeMode?: TravelMode
   notes: string[]
   items: ItineraryItem[]
 }
