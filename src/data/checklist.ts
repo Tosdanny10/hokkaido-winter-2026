@@ -24,8 +24,8 @@ export const checklist: ChecklistItem[] = [
   { id: 'v2-zenan', label: '小樽政壽司 ぜん庵 訂位', category: '餐廳', defaultDone: true, note: '12/28 11:30' },
 
   // 待確認
-  { id: 'v2-charter', label: '預約 12/27 包車', category: '交通', defaultDone: false, note: '11:00–19:00，兩人＋行李' },
-  { id: 'v2-kappa-cancel', label: '包車確認後取消 12/27 11:45 河童 Liner', category: '交通', defaultDone: false, note: '包車沒確認前不要取消' },
+  { id: 'v2-charter', label: '預約 12/27 包車', category: '交通', defaultDone: true, note: '11:00–19:00，兩人＋行李' },
+  { id: 'v2-kappa-cancel', label: '取消 12/27 11:45 河童 Liner', category: '交通', defaultDone: true, note: '已取消並退款' },
   { id: 'v2-otaru-train', label: '查好小樽 → 新千歲機場的實際列車', category: '交通', defaultDone: false, note: '目標 15:15 前到國際線' },
   { id: 'v2-luggage', label: '決定 12/28 行李寄放方案', category: '交通', defaultDone: false, note: '小樽站置物櫃／札幌站備案' },
   { id: 'v2-baggage', label: '確認托運行李額度', category: '交通', defaultDone: false },

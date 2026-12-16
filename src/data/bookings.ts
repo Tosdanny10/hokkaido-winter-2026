@@ -22,15 +22,13 @@ export const bookings: BookingEntry[] = [
   { id: 'curry', label: '秘密のカレー部屋', detail: '12/26 12:00　2 位　11:55 前到集合地點', status: 'confirmed', dayId: 'day-2' },
   { id: 'kani', label: '蟹鮨 加藤 札幌', detail: '12/27 13:00　2 位　餐桌座位', status: 'confirmed', dayId: 'day-3' },
   { id: 'yoshiushi', label: '富良野和牛 よしうし', detail: '12/27 18:30　2 位　只訂座位', status: 'confirmed', dayId: 'day-3' },
+  { id: 'charter', label: '12/27 包車', detail: '11:00–19:00　悠樂草庵 → 札幌各站 → よしうし', status: 'confirmed', dayId: 'day-3' },
   { id: 'zenan', label: '小樽政壽司 ぜん庵', detail: '12/28 11:30　2 位　靠窗座位', status: 'confirmed', dayId: 'day-4' },
 
   { id: 'soan-meals', label: '悠樂草庵 早餐及晚餐', detail: '已寄信詢問，等待飯店回覆', status: 'pending', dayId: 'day-1' },
-  { id: 'charter', label: '12/27 包車', detail: '建議 11:00–19:00，尚未預訂', status: 'pending', dayId: 'day-3' },
   { id: 'vessel-breakfast', label: '12/28 Vessel Inn 早餐', detail: '入住時於 1 樓櫃檯購買早餐券', status: 'pending', dayId: 'day-4' },
   { id: 'luggage', label: '回程行李寄放方案', detail: '建議小樽站置物櫃，備案札幌站', status: 'pending', dayId: 'day-4' },
   { id: 'otaru-train', label: '小樽 → 新千歲機場 列車', detail: '實際班次待確認（目標 15:15 前到機場）', status: 'pending', dayId: 'day-4' },
-
-  { id: 'kappa-back', label: '12/27 11:45 河童 Liner', detail: '已購票，包車確認後才取消', status: 'cancel', dayId: 'day-3' },
 
   { id: 'seicomart', label: 'Seicomart 午餐', detail: '12/25 Hot Chef 豬排丼', status: 'free', dayId: 'day-1' },
   { id: 'fruit', label: '水果採買', detail: '12/27 丸井今井 B1 九州屋', status: 'free', dayId: 'day-3' },

@@ -11,7 +11,7 @@ export function Transport() {
   return (
     <div className="space-y-8">
       <PageHeader en="TRANSPORT & TICKETS" title="交通與票券">
-        日本全程不租車：JR、河童 Liner、札幌地鐵，12/27 規劃包車（尚未預訂）。票券中心只提供官方入口，請自行登入查看票券，網站不保存任何訂單資料。
+        日本全程不租車：JR、河童 Liner、札幌地鐵，12/27 包車（已確認）。票券中心只提供官方入口，請自行登入查看票券，網站不保存任何訂單資料。
       </PageHeader>
 
       {/* 河童巴士電子票 */}
@@ -48,9 +48,9 @@ export function Transport() {
                 <p className="text-xs text-soft">14:30・札幌站 → 定山渓温泉東2</p>
               </div>
               <div className="rounded-2xl bg-frost p-3">
-                <p className="text-xs font-bold text-soft">回程 12/27（備案）</p>
-                <p className="font-bold text-ink">定山溪 → 札幌</p>
-                <p className="text-xs text-soft">已購 11:45 班次・包車確認後取消</p>
+                <p className="text-xs font-bold text-soft">回程 12/27</p>
+                <p className="font-bold text-ink">改搭包車</p>
+                <p className="text-xs text-soft">原 11:45 車票已取消退款</p>
               </div>
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
