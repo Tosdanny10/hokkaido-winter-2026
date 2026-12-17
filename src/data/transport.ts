@@ -107,7 +107,7 @@ export const transportLegs: TransportLeg[] = [
     walk: '各站由司機在門口接送',
     ticket: '已確認。2 人、攜帶住宿行李、11:00–19:00、最後在よしうし下車；午餐 13:00–15:00 司機等候',
     luggage: '行李全程放在車上，17:50 在 Vessel Inn 卸下',
-    backup: '冬季積雪或塞車時優先保留兩間餐廳、水果採買與入住；白色戀人公園可縮短或取消',
+    backup: '冬季積雪或塞車時優先保留兩間餐廳、水果採買與入住；白色戀人公園只保留做原創罐（16:00 前下單）',
     nav: { origin: '定山渓 ゆらく草庵', destination: 'ふらの和牛よしうし 札幌本店', mode: 'driving' },
     links: [{ label: '蟹鮨 加藤', url: L.kaniKato }, { label: '白色戀人公園', url: L.shiroiKoibito }],
   },

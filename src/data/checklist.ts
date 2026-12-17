@@ -34,6 +34,7 @@ export const checklist: ChecklistItem[] = [
   { id: 'v2-vessel-breakfast', label: '入住時購買 Vessel Inn 早餐券', category: '住宿', defaultDone: false },
   { id: 'v2-seicomart', label: '找好札幌站附近有 Hot Chef 的 Seicomart', category: '餐廳', defaultDone: false },
   { id: 'v2-fruit', label: '確認九州屋櫃位與備選大丸 B1', category: '餐廳', defaultDone: false },
+  { id: 'v2-tin-photo', label: '選好白色戀人原創罐要用的照片', category: '行前準備', defaultDone: false, note: '亮度調暗一點；不能用角色、名人、商標' },
   { id: 'v2-vjw', label: 'Visit Japan Web', category: '證件與保險', defaultDone: false },
   { id: 'v2-insurance', label: '旅平險及旅遊不便險', category: '證件與保險', defaultDone: false },
   { id: 'v2-passport', label: '護照', category: '證件與保險', defaultDone: false, note: '確認效期' },
