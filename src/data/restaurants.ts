@@ -33,6 +33,13 @@ export const restaurants: Restaurant[] = [
     officialUrl: L.hotchef, bookingUrl: L.seicomartStore, bookingLabel: '店舖搜尋', booking: 'free',
   },
   {
+    id: 'daimaru-d1', name: '草莓與海膽：大丸札幌店 B1', ja: '大丸札幌店 地下1階', placeId: 'daimaru', mapQuery: '大丸札幌店',
+    day: 'DAY 01', when: '12/25 13:15–13:50', genre: '百貨地下食品', icon: 'fruit',
+    description: '搭河童 Liner 前在札幌站直通的大丸 B1 買草莓；海鮮櫃位有盒裝海膽（箱うに）就一起買，帶到悠樂草庵當晚吃。',
+    tips: ['海膽不保證有貨，冬天常見進口品，買前看產地與期限。', '生海膽請店家附保冷劑、當天吃完，不要帶回台灣。'],
+    officialUrl: L.daimaru, booking: 'free',
+  },
+  {
     id: 'soan-meals', name: '悠樂草庵 早餐・晚餐', ja: '定山渓 ゆらく草庵', placeId: 'yurakusoan', mapQuery: '定山渓 ゆらく草庵',
     day: 'DAY 01–03', when: '12/25、12/26 晚餐；12/26、12/27 早餐', genre: '飯店餐食', icon: 'bowl',
     description: '晚餐暫定在飯店內用餐。已寄信詢問是否包含早晚餐、能否加購，尚待飯店回覆。',

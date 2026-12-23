@@ -31,6 +31,7 @@ export const bookings: BookingEntry[] = [
   { id: 'otaru-train', label: '小樽 → 新千歲機場 列車', detail: '實際班次待確認（目標 15:15 前到機場）', status: 'pending', dayId: 'day-4' },
 
   { id: 'seicomart', label: 'Seicomart 午餐', detail: '12/25 Hot Chef 豬排丼', status: 'free', dayId: 'day-1' },
+  { id: 'fruit-d1', label: '草莓與海膽採買', detail: '12/25 大丸札幌店 B1（海膽視當天有無）', status: 'free', dayId: 'day-1' },
   { id: 'fruit', label: '水果採買', detail: '12/27 丸井今井 B1 九州屋', status: 'free', dayId: 'day-3' },
 ]
 
