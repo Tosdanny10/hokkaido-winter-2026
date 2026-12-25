@@ -36,6 +36,7 @@ export const places: Place[] = [
   { id: 'tsukimi-bridge', name: '月見橋', ja: '月見橋', query: '月見橋 定山渓', area: '定山溪', category: 'sight', lat: 42.9652, lng: 141.1612 },
   { id: 'onsengai', name: '定山溪溫泉街', ja: '定山渓温泉街', query: '定山渓温泉', area: '定山溪', category: 'sight', lat: 42.9663, lng: 141.1625 },
   { id: 'amenohi', name: '雨ノ日と雪ノ日', ja: '雨ノ日と雪ノ日', query: '雨ノ日と雪ノ日 定山渓', area: '定山溪', category: 'food', lat: 42.9683, lng: 141.1712 },
+  { id: 'jozankei-bridge', name: '定山溪大橋', ja: '定山渓大橋', query: '定山渓大橋 札幌市南区定山渓温泉東2丁目', area: '定山溪', category: 'sight', lat: 42.96802, lng: 141.16727 },
   { id: 'futami', name: '二見吊橋（冬季封閉）', ja: '二見吊橋', query: '二見吊橋 定山渓', area: '定山溪', category: 'sight', lat: 42.9693, lng: 141.1543 },
 
   { id: 'kazemachi', name: 'カゼマチマート（秘密咖哩集合點）', ja: 'カゼマチマートと燻製デザイン研究所', query: 'カゼマチマートと燻製デザイン研究所 定山渓', area: '定山溪', category: 'food', lat: 42.9666, lng: 141.1585 },
