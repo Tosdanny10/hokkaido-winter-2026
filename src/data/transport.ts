@@ -22,7 +22,7 @@ export interface TransportLeg {
   links: { label: string; url: string }[]
 }
 
-/** 每段交通說明。日本全程不租車；只有台灣往返機場使用 driving。 */
+/** 每段交通說明。日本全程不租車；台灣自駕及 12/27 包車使用 driving。 */
 export const transportLegs: TransportLeg[] = [
   {
     id: 'tw-drive-out',
@@ -97,17 +97,17 @@ export const transportLegs: TransportLeg[] = [
   {
     id: 'charter',
     title: '包車 悠樂草庵 → 札幌（已確認）',
-    when: '12/27 11:00–19:00',
+    when: '12/27 11:00–18:20',
     status: 'booked', statusText: '已確認', icon: 'car',
     from: '定山溪 悠樂草庵（11:00 退房後司機接送）',
     board: '飯店門口',
     line: '包車（兩人＋住宿行李）',
-    direction: '蟹鮨加藤 → 北海道神宮 → 白色戀人公園 → 丸井今井 → Vessel Inn → よしうし',
+    direction: '美鈴咖啡（彈性）→ 蟹鮨加藤 → 北海道神宮 → 白色戀人公園 → 東急百貨／Bic Camera → Vessel Inn → よしうし',
     alight: 'ふらの和牛 よしうし（約 18:20，結束包車）',
     walk: '各站由司機在門口接送',
-    ticket: '已確認。2 人、攜帶住宿行李、11:00–19:00、最後在よしうし下車；午餐 13:00–15:00 司機等候',
-    luggage: '行李全程放在車上，17:50 在 Vessel Inn 卸下',
-    backup: '冬季積雪或塞車時優先保留兩間餐廳、水果採買與入住；白色戀人公園只保留做原創罐（16:00 前下單）',
+    ticket: '已確認。2 人、攜帶住宿行李、11:00–18:20、最後在よしうし下車；午餐 13:00–15:00 司機等候',
+    luggage: '行李全程放在車上，18:00 在 Vessel Inn 卸下',
+    backup: '冬季積雪或塞車時優先保留兩間訂位餐廳、紀念鐵盒與入住；咖啡及 Bic Camera 彈性調整，鐵盒抵達即下單（最晚受理 17:30，繁忙時提早）',
     nav: { origin: '定山渓 ゆらく草庵', destination: 'ふらの和牛よしうし 札幌本店', mode: 'driving' },
     links: [{ label: '蟹鮨 加藤', url: L.kaniKato }, { label: '白色戀人公園', url: L.shiroiKoibito }],
   },

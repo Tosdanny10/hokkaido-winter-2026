@@ -22,7 +22,7 @@ export const bookings: BookingEntry[] = [
   { id: 'curry', label: '秘密のカレー部屋', detail: '12/26 12:00　2 位　11:55 前到集合地點', status: 'confirmed', dayId: 'day-2' },
   { id: 'kani', label: '蟹鮨 加藤 札幌', detail: '12/27 13:00　2 位　餐桌座位', status: 'confirmed', dayId: 'day-3' },
   { id: 'yoshiushi', label: '富良野和牛 よしうし', detail: '12/27 18:30　2 位　只訂座位', status: 'confirmed', dayId: 'day-3' },
-  { id: 'charter', label: '12/27 包車', detail: '11:00–19:00　悠樂草庵 → 札幌各站 → よしうし', status: 'confirmed', dayId: 'day-3' },
+  { id: 'charter', label: '12/27 包車', detail: '11:00–18:20　悠樂草庵 → 札幌各站 → よしうし', status: 'confirmed', dayId: 'day-3' },
   { id: 'zenan', label: '小樽政壽司 ぜん庵', detail: '12/28 11:30　2 位　靠窗座位', status: 'confirmed', dayId: 'day-4' },
 
   { id: 'soan-meals', label: '悠樂草庵 早餐及晚餐', detail: '已寄信詢問，等待飯店回覆', status: 'pending', dayId: 'day-1' },
@@ -32,7 +32,7 @@ export const bookings: BookingEntry[] = [
 
   { id: 'seicomart', label: 'Seicomart 午餐', detail: '12/25 Hot Chef 豬排丼', status: 'free', dayId: 'day-1' },
   { id: 'fruit-d1', label: '草莓與海膽採買', detail: '12/25 大丸札幌店 B1（海膽視當天有無）', status: 'free', dayId: 'day-1' },
-  { id: 'fruit', label: '水果採買', detail: '12/27 丸井今井 B1 九州屋', status: 'free', dayId: 'day-3' },
+  { id: 'fruit', label: '水果採買', detail: '12/27 東急百貨 B1 澤光青果（與 Bic Camera 同棟）', status: 'free', dayId: 'day-3' },
 ]
 
 export const BOOKING_GROUPS: { status: BookingStatus; title: string }[] = [

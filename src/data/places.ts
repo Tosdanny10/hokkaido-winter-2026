@@ -24,6 +24,8 @@ export const places: Place[] = [
   { id: 'kani-kato', name: '蟹鮨 加藤 札幌店', ja: '蟹鮨 加藤 札幌', query: '蟹鮨 加藤 札幌 南3条西1丁目', area: '札幌', category: 'food', lat: 43.0569, lng: 141.3577 },
   { id: 'jingu', name: '北海道神宮', ja: '北海道神宮', query: '北海道神宮', area: '札幌', category: 'sight', lat: 43.0544, lng: 141.3077 },
   { id: 'shiroi-koibito', name: '白色戀人公園', ja: '白い恋人パーク', query: '白い恋人パーク', area: '札幌', category: 'sight', lat: 43.0893, lng: 141.2713 },
+  { id: 'misuzu', name: '美鈴咖啡 POLE TOWN', ja: 'CAFE工房 MISUZU', query: 'CAFE工房MISUZU 札幌 ポールタウン', area: '札幌', category: 'shop', lat: 43.0557092, lng: 141.3543903 },
+  { id: 'tokyu-bic', name: '東急百貨・Bic Camera・澤光青果', ja: 'さっぽろ東急百貨店 ビックカメラ', query: 'ビックカメラ札幌店 東急百貨店 北4条西2丁目', area: '札幌', category: 'shop', lat: 43.06693779, lng: 141.35274144 },
   { id: 'marui-imai', name: '丸井今井 札幌本店（大通館 B1）', ja: '丸井今井 札幌本店 大通館', query: '丸井今井 札幌本店 大通館', area: '札幌', category: 'shop', lat: 43.0593, lng: 141.3543 },
   { id: 'susukino', name: '薄野', ja: 'すすきの', query: 'すすきの交差点', area: '札幌', category: 'sight', lat: 43.0555, lng: 141.3532 },
   { id: 'tanukikoji', name: '狸小路商店街', ja: '狸小路商店街', query: '狸小路商店街', area: '札幌', category: 'shop', lat: 43.0574, lng: 141.3522 },
